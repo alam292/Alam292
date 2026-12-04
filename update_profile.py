@@ -39,10 +39,30 @@ DAY_PIECE = [(15, "♛"), (10, "♜"), (6, "♝"), (3, "♞"), (1, "♟")]
 QUERY = """
 query($login:String!){ user(login:$login){
   repositories(ownerAffiliations:OWNER,isFork:false){totalCount}
-  recent: repositories(first:5,ownerAffiliations:OWNER,orderBy:{field:PUSHED_AT,direction:DESC}){
-    nodes{name url pushedAt}}
+  forkedRepos: repositories(ownerAffiliations:OWNER,isFork:true){totalCount}
+  stars: repositories(first:100,ownerAffiliations:OWNER,isFork:false){
+    nodes{ stargazerCount forkCount } }
+  recent: repositories(first:20,ownerAffiliations:OWNER,orderBy:{field:PUSHED_AT,direction:DESC}){
+    nodes{
+      name url description pushedAt stargazerCount forkCount isPrivate
+      primaryLanguage{ name color }
+      defaultBranchRef{ target{ ... on Commit{
+        history(first:10){ nodes{ messageHeadline committedDate url oid } }
+      } } }
+    } }
   langs: repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){
     nodes{ languages(first:10,orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name color } } } } }
+  pullRequests(first:20,orderBy:{field:CREATED_AT,direction:DESC}){
+    totalCount
+    nodes{ title url state createdAt repository{ nameWithOwner } } }
+  openPRs: pullRequests(states:OPEN){ totalCount }
+  mergedPRs: pullRequests(states:MERGED){ totalCount }
+  closedPRs: pullRequests(states:CLOSED){ totalCount }
+  issues(first:20,orderBy:{field:CREATED_AT,direction:DESC}){
+    totalCount
+    nodes{ title url state createdAt repository{ nameWithOwner } } }
+  openIssues: issues(states:OPEN){ totalCount }
+  closedIssues: issues(states:CLOSED){ totalCount }
   contributionsCollection{
     totalCommitContributions totalPullRequestContributions
     totalIssueContributions totalRepositoryContributions
@@ -76,11 +96,44 @@ def demo():
     langs = {"nodes": [{"languages": {"edges": [mk("Python", "#3572A5", 90000), mk("Jupyter Notebook", "#DA5B0B", 60000), mk("HTML", "#e34c26", 20000)]}},
                        {"languages": {"edges": [mk("Python", "#3572A5", 40000), mk("JavaScript", "#f1e05a", 30000), mk("CSS", "#563d7c", 9000)]}},
                        {"languages": {"edges": [mk("SQL", "#e38c00", 15000), mk("Shell", "#89e051", 3000)]}}]}
-    return {"repositories": {"totalCount": 18}, "langs": langs,
-            "recent": {"nodes": [{"name": "demo-repo", "url": "https://github.com/x/y", "pushedAt": NOW.isoformat()}]},
-            "contributionsCollection": {"totalCommitContributions": 180, "totalPullRequestContributions": 9,
-              "totalIssueContributions": 3, "totalRepositoryContributions": 6,
-              "contributionCalendar": {"totalContributions": total, "weeks": weeks}}}
+    ts = lambda d_off: (NOW - dt.timedelta(days=d_off)).isoformat()
+    demo_commits = lambda r: {"target": {"history": {"nodes": [
+        {"messageHeadline": f"feat: update {r} analytics pipeline", "committedDate": ts(0), "url": f"https://github.com/{USER}/{r}/commit/a1b2c3d", "oid": "a1b2c3d4e5"},
+        {"messageHeadline": f"fix: clean null handling in {r}", "committedDate": ts(2), "url": f"https://github.com/{USER}/{r}/commit/f6e5d4c", "oid": "f6e5d4c3b2"},
+    ]}}}
+    return {
+        "repositories": {"totalCount": 18},
+        "forkedRepos": {"totalCount": 3},
+        "stars": {"nodes": [{"stargazerCount": 12, "forkCount": 4}, {"stargazerCount": 8, "forkCount": 2}]},
+        "langs": langs,
+        "recent": {"nodes": [
+            {"name": "ecommerce-sales-analysis", "url": f"https://github.com/{USER}/ecommerce-sales-analysis",
+             "description": "End-to-end Python & SQL sales dashboard", "pushedAt": ts(0), "stargazerCount": 12, "forkCount": 4,
+             "isPrivate": False, "primaryLanguage": {"name": "Python", "color": "#3572A5"}, "defaultBranchRef": demo_commits("ecommerce-sales-analysis")},
+            {"name": "customer-churn-sql", "url": f"https://github.com/{USER}/customer-churn-sql",
+             "description": "Cohort & retention analysis in PostgreSQL", "pushedAt": ts(3), "stargazerCount": 8, "forkCount": 2,
+             "isPrivate": False, "primaryLanguage": {"name": "SQL", "color": "#e38c00"}, "defaultBranchRef": demo_commits("customer-churn-sql")},
+            {"name": "portfolio-dashboard", "url": f"https://github.com/{USER}/portfolio-dashboard",
+             "description": "Interactive analytics portfolio", "pushedAt": ts(7), "stargazerCount": 5, "forkCount": 1,
+             "isPrivate": False, "primaryLanguage": {"name": "JavaScript", "color": "#f1e05a"}, "defaultBranchRef": demo_commits("portfolio-dashboard")},
+        ]},
+        "pullRequests": {"totalCount": 21, "nodes": [
+            {"title": "Add automated KPI trend charts", "url": f"https://github.com/{USER}/ecommerce-sales-analysis/pull/4",
+             "state": "MERGED", "createdAt": ts(1), "repository": {"nameWithOwner": f"{USER}/ecommerce-sales-analysis"}},
+            {"title": "Optimize SQL cohort query", "url": f"https://github.com/{USER}/customer-churn-sql/pull/2",
+             "state": "OPEN", "createdAt": ts(4), "repository": {"nameWithOwner": f"{USER}/customer-churn-sql"}},
+        ]},
+        "openPRs": {"totalCount": 1}, "mergedPRs": {"totalCount": 18}, "closedPRs": {"totalCount": 2},
+        "issues": {"totalCount": 6, "nodes": [
+            {"title": "Handle missing currency column in Q4 CSV", "url": f"https://github.com/{USER}/ecommerce-sales-analysis/issues/3",
+             "state": "CLOSED", "createdAt": ts(2), "repository": {"nameWithOwner": f"{USER}/ecommerce-sales-analysis"}},
+            {"title": "Add dark mode toggle to dashboard", "url": f"https://github.com/{USER}/portfolio-dashboard/issues/1",
+             "state": "OPEN", "createdAt": ts(6), "repository": {"nameWithOwner": f"{USER}/portfolio-dashboard"}},
+        ]},
+        "openIssues": {"totalCount": 2}, "closedIssues": {"totalCount": 4},
+        "contributionsCollection": {"totalCommitContributions": 342, "totalPullRequestContributions": 21,
+          "totalIssueContributions": 6, "totalRepositoryContributions": 8,
+          "contributionCalendar": {"totalContributions": total, "weeks": weeks}}}
 
 def streaks(days):
     counts = [d["contributionCount"] for d in days]
@@ -284,6 +337,230 @@ def draw_weekly(weeks):
     o.append('</svg>')
     return "\n".join(o)
 
+# ----------------------------------------------------------------------------- activity filters & dashboard
+def filter_window(days, n):
+    sub = days[-n:] if len(days) >= n else days
+    tot = sum(d["contributionCount"] for d in sub)
+    act = sum(1 for d in sub if d["contributionCount"])
+    best = max(sub, key=lambda d: d["contributionCount"]) if sub else {"date": "-", "contributionCount": 0}
+    avg = tot / max(1, len(sub))
+    return {"days": sub, "total": tot, "active": act, "len": len(sub), "best": best, "avg": avg}
+
+def draw_activity_filters(days, cc):
+    W, H = 980, 210
+    o = svg_open(W, H)
+    title(o, W, "Activity Overview · Day / Week / Month / Year", f"auto-updated {NOW:%Y-%m-%d %H:%M} UTC")
+    windows = [
+        ("DAY (24h)", filter_window(days, 1), "today"),
+        ("WEEK (7d)", filter_window(days, 7), "last 7 days"),
+        ("MONTH (30d)", filter_window(days, 30), "last 30 days"),
+        ("YEAR (365d)", filter_window(days, len(days)), f"{cc['totalCommitContributions']} commits"),
+    ]
+    cw, gap, ox, oy, ch = 220, 16, 26, 68, 118
+    for i, (label, w, sub_lbl) in enumerate(windows):
+        x = ox + i * (cw + gap)
+        o.append(f'<rect x="{x}" y="{oy}" width="{cw}" height="{ch}" rx="10" fill="#161b22" stroke="#30363d"/>')
+        o.append(f'<rect x="{x}" y="{oy}" width="{cw}" height="4" rx="2" fill="{RED}"/>')
+        o.append(f'<text x="{x+16}" y="{oy+26}" font-family="{FONT}" font-size="11" font-weight="700" fill="{DIM}">{escape(label)}</text>')
+        o.append(f'<text x="{x+16}" y="{oy+62}" font-family="{FONT}" font-size="28" font-weight="700" fill="#FFF">{w["total"]}</text>')
+        o.append(f'<text x="{x+16}" y="{oy+82}" font-family="{FONT}" font-size="11" fill="{TXT}">{w["active"]}/{w["len"]} active · {w["avg"]:.1f}/day</text>')
+        o.append(f'<text x="{x+16}" y="{oy+102}" font-family="{FONT}" font-size="10" fill="{RED}">{escape(sub_lbl)} · peak {w["best"]["contributionCount"]}</text>')
+    o.append('</svg>')
+    return "\n".join(o)
+
+def md_safe(s, limit=58):
+    s = (s or "").replace("\r", " ").replace("\n", " ").replace("|", "\\|").strip()
+    return (s[:limit - 1] + "…") if len(s) > limit else s
+
+def count_recent(items, key, days_ago):
+    cutoff = (NOW.date() - dt.timedelta(days=days_ago)).isoformat()
+    return sum(1 for x in items if (x.get(key) or "")[:10] >= cutoff)
+
+def collect_recent_commits(u, limit=6):
+    items = []
+    for r in u["recent"]["nodes"]:
+        hist = ((r.get("defaultBranchRef") or {}).get("target") or {}).get("history", {}).get("nodes", [])
+        for c in hist:
+            items.append({
+                "repo": r["name"], "repo_url": r["url"],
+                "msg": c["messageHeadline"], "date": c["committedDate"][:10],
+                "ts": c["committedDate"], "url": c["url"], "sha": c["oid"][:7],
+            })
+    items.sort(key=lambda x: x["ts"], reverse=True)
+    return items[:limit] if limit is not None else items
+
+def state_badge(state):
+    return {"MERGED": "🟣 `MERGED`", "OPEN": "🟢 `OPEN`", "CLOSED": "🔴 `CLOSED`"}.get(state, f"`{state}`")
+
+def activity_dashboard_block(u, days, cur, longest):
+    cc = u["contributionsCollection"]
+    d1, d2 = (days[-1] if days else {"date": "-", "contributionCount": 0}), (days[-2] if len(days) > 1 else {"date": "-", "contributionCount": 0})
+    w7, w30, w365 = filter_window(days, 7), filter_window(days, 30), filter_window(days, len(days))
+    delta = d1["contributionCount"] - d2["contributionCount"]
+    delta_txt = f"+{delta}" if delta > 0 else str(delta)
+
+    # 7-day bar table
+    week_rows = "\n".join(
+        f'| {d["date"]} ({dt.date.fromisoformat(d["date"]).strftime("%a")}) | **{d["contributionCount"]}** | {"🟥" * min(10, d["contributionCount"]) or "▫️"} |'
+        for d in w7["days"]
+    )
+    # Monthly last 4 weeks breakdown
+    month_weeks = []
+    for idx in range(0, len(w30["days"]), 7):
+        chunk = w30["days"][idx:idx + 7]
+        month_weeks.append(f'| {chunk[0]["date"]} → {chunk[-1]["date"]} | **{sum(x["contributionCount"] for x in chunk)}** | {sum(1 for x in chunk if x["contributionCount"])}/{len(chunk)} |')
+    month_rows = "\n".join(month_weeks)
+
+    # Pull Requests
+    prs = u.get("pullRequests", {"totalCount": 0, "nodes": []})
+    pr_open = u.get("openPRs", {}).get("totalCount", sum(1 for p in prs["nodes"] if p["state"] == "OPEN"))
+    pr_merged = u.get("mergedPRs", {}).get("totalCount", sum(1 for p in prs["nodes"] if p["state"] == "MERGED"))
+    pr_closed = u.get("closedPRs", {}).get("totalCount", sum(1 for p in prs["nodes"] if p["state"] == "CLOSED"))
+    pr_recent_30d = count_recent(prs["nodes"], "createdAt", 30)
+    pr_rows = "\n".join(
+        f'| {state_badge(p["state"])} | [`{p["repository"]["nameWithOwner"]}`](https://github.com/{p["repository"]["nameWithOwner"]}) | [{md_safe(p["title"])}]({p["url"]}) | {p["createdAt"][:10]} |'
+        for p in prs["nodes"][:5]
+    ) or "| — | — | No recent pull requests found | — |"
+
+    # Issues
+    iss = u.get("issues", {"totalCount": 0, "nodes": []})
+    iss_open = u.get("openIssues", {}).get("totalCount", sum(1 for i in iss["nodes"] if i["state"] == "OPEN"))
+    iss_closed = u.get("closedIssues", {}).get("totalCount", sum(1 for i in iss["nodes"] if i["state"] == "CLOSED"))
+    iss_recent_30d = count_recent(iss["nodes"], "createdAt", 30)
+    iss_rows = "\n".join(
+        f'| {state_badge(i["state"])} | [`{i["repository"]["nameWithOwner"]}`](https://github.com/{i["repository"]["nameWithOwner"]}) | [{md_safe(i["title"])}]({i["url"]}) | {i["createdAt"][:10]} |'
+        for i in iss["nodes"][:5]
+    ) or "| — | — | No recent issues opened | — |"
+
+    # Commits
+    all_recent_commits = collect_recent_commits(u, limit=None)
+    commits_7d = count_recent(all_recent_commits, "date", 7)
+    commits_30d = count_recent(all_recent_commits, "date", 30)
+    commits = all_recent_commits[:6]
+    commit_rows = "\n".join(
+        f'| [`{c["repo"]}`]({c["repo_url"]}) | [{md_safe(c["msg"], 52)}]({c["url"]}) | [`{c["sha"]}`]({c["url"]}) | {c["date"]} |'
+        for c in commits
+    ) or "| — | No recent commits found | — | — |"
+
+    # Repositories
+    owned_count = u["repositories"]["totalCount"]
+    forked_count = u.get("forkedRepos", {}).get("totalCount", 0)
+    total_repos = owned_count + forked_count
+    repos_active_7d = count_recent(u["recent"]["nodes"], "pushedAt", 7)
+    repos_active_30d = count_recent(u["recent"]["nodes"], "pushedAt", 30)
+    total_stars = sum(n["stargazerCount"] for n in u.get("stars", {}).get("nodes", []))
+    total_forks = sum(n["forkCount"] for n in u.get("stars", {}).get("nodes", []))
+    repo_rows = "\n".join(
+        f'| [`{r["name"]}`]({r["url"]}) | {(r.get("primaryLanguage") or {}).get("name", "—")} | ⭐ {r["stargazerCount"]} · 🍴 {r["forkCount"]} | {md_safe(r.get("description") or "No description", 44)} | {r["pushedAt"][:10]} |'
+        for r in u["recent"]["nodes"][:6]
+    ) or "| — | — | — | No recent repositories | — |"
+
+    return f"""<div align="center">
+
+<img src="{raw('activity-filters.svg')}" alt="Activity Filters: Day, Week, Month, Year" width="100%"/>
+
+### 🔢 Activity Summary (Numbers)
+
+| Category | Total | Recent Activity |
+|:---------|:-----:|:----------------|
+| **🔀 Pull Requests** | **{prs["totalCount"]}** | **{pr_recent_30d}** in last 30d · **{cc["totalPullRequestContributions"]}** this year · 🟢 {pr_open} open · 🟣 {pr_merged} merged · 🔴 {pr_closed} closed |
+| **🐛 Issues** | **{iss["totalCount"]}** | **{iss_recent_30d}** in last 30d · **{cc["totalIssueContributions"]}** this year · 🟢 {iss_open} open · 🔴 {iss_closed} closed |
+| **📊 Contributions** | **{w365["total"]}** | **{d1["contributionCount"]}** today · **{w7["total"]}** (7d) · **{w30["total"]}** (30d) · 🔥 **{cur}d** streak |
+| **💾 Commits** | **{cc["totalCommitContributions"]}** | **{commits_7d}** in last 7d · **{commits_30d}** in last 30d |
+| **📦 Repositories** | **{total_repos}** | **{repos_active_7d}** active (7d) · **{repos_active_30d}** active (30d) · **{cc["totalRepositoryContributions"]}** created this year |
+
+### 🎛️ Contributions — Activity & History (`Day` | `Week` | `Month` | `Year`)
+
+| Timeframe | Contributions | Active Days | Daily Avg | Peak Day |
+|:---------:|:-------------:|:-----------:|:---------:|:--------:|
+| **📅 Day (Today)** | **{d1["contributionCount"]}** ({delta_txt} vs yesterday) | {1 if d1["contributionCount"] else 0} / 1 | {d1["contributionCount"]:.1f} | {d1["date"]} |
+| **📆 Week (7d)** | **{w7["total"]}** | {w7["active"]} / {w7["len"]} | {w7["avg"]:.1f} | {w7["best"]["contributionCount"]} on {w7["best"]["date"]} |
+| **🗓️ Month (30d)** | **{w30["total"]}** | {w30["active"]} / {w30["len"]} | {w30["avg"]:.1f} | {w30["best"]["contributionCount"]} on {w30["best"]["date"]} |
+| **📈 Year (365d)** | **{w365["total"]}** | {w365["active"]} / {w365["len"]} | {w365["avg"]:.1f} | {w365["best"]["contributionCount"]} on {w365["best"]["date"]} |
+
+</div>
+
+<details>
+<summary><b>📅 Day Filter — Today's Snapshot ({d1["date"]})</b></summary>
+
+- **Today's Contributions:** `{d1["contributionCount"]}` (`{delta_txt}` vs `{d2["date"]}`: `{d2["contributionCount"]}`)
+- **Current Streak:** `{cur}` days (Longest: `{longest}` days)
+
+</details>
+
+<details open>
+<summary><b>📆 Week Filter — Last 7 Days Breakdown ({w7["total"]} contributions)</b></summary>
+
+| Date | Contributions | Activity |
+|:-----|:-------------:|:---------|
+{week_rows}
+
+</details>
+
+<details>
+<summary><b>🗓️ Month Filter — Last 30 Days Breakdown ({w30["total"]} contributions)</b></summary>
+
+| Week Range | Contributions | Active Days |
+|:-----------|:-------------:|:-----------:|
+{month_rows}
+
+</details>
+
+<details>
+<summary><b>📈 Year Filter — Annual Summary ({w365["total"]} contributions)</b></summary>
+
+| Total Contributions | Commits | Pull Requests | Issues | Repos Created | Longest Streak |
+|:-------------------:|:-------:|:-------------:|:------:|:-------------:|:--------------:|
+| **{w365["total"]}** | **{cc["totalCommitContributions"]}** | **{cc["totalPullRequestContributions"]}** | **{cc["totalIssueContributions"]}** | **{cc["totalRepositoryContributions"]}** | **{longest} days** |
+
+</details>
+
+---
+
+### 🔀 Pull Requests
+| Total PRs | This Year | Recent (30d) | Open | Merged | Closed |
+|:---------:|:---------:|:------------:|:----:|:------:|:------:|
+| **{prs["totalCount"]}** | **{cc["totalPullRequestContributions"]}** | **{pr_recent_30d}** | **{pr_open}** | **{pr_merged}** | **{pr_closed}** |
+
+| Status | Repository | Pull Request | Created |
+|:------:|:-----------|:-------------|:-------:|
+{pr_rows}
+
+---
+
+### 🐛 Issues
+| Total Issues | This Year | Recent (30d) | Open | Closed |
+|:------------:|:---------:|:------------:|:----:|:------:|
+| **{iss["totalCount"]}** | **{cc["totalIssueContributions"]}** | **{iss_recent_30d}** | **{iss_open}** | **{iss_closed}** |
+
+| Status | Repository | Issue | Created |
+|:------:|:-----------|:------|:-------:|
+{iss_rows}
+
+---
+
+### 💾 Commits
+| Commits (This Year) | Recent (7d) | Recent (30d) |
+|:-------------------:|:-----------:|:------------:|
+| **{cc["totalCommitContributions"]}** | **{commits_7d}** | **{commits_30d}** |
+
+| Repository | Commit Message | SHA | Date |
+|:-----------|:---------------|:---:|:----:|
+{commit_rows}
+
+---
+
+### 📦 Repositories
+| Total Repos | Owned | Forked | Active (7d) | Active (30d) | Created (This Year) | Stars | Forks |
+|:-----------:|:-----:|:------:|:-----------:|:------------:|:-------------------:|:-----:|:-----:|
+| **{total_repos}** | **{owned_count}** | **{forked_count}** | **{repos_active_7d}** | **{repos_active_30d}** | **{cc["totalRepositoryContributions"]}** | **{total_stars}** | **{total_forks}** |
+
+| Repository | Language | Stats | Description | Last Pushed |
+|:-----------|:--------:|:-----:|:------------|:-----------:|
+{repo_rows}
+
+<sub>🤖 Auto-updated via GitHub GraphQL API: {NOW:%Y-%m-%d %H:%M} UTC</sub>"""
+
 # ----------------------------------------------------------------------------- tech stack (from GitHub languages)
 SLUG = {"Python": "python", "JavaScript": "javascript", "TypeScript": "typescript", "HTML": "html5", "CSS": "css3",
         "Jupyter Notebook": "jupyter", "Java": "openjdk", "C++": "cplusplus", "C": "c", "C#": "csharp",
@@ -345,13 +622,17 @@ def tech_block(langs):
     rows = "\n".join(f'| {pc} | **{l["name"]}** | {l["size"] / total * 100:.1f}% | {l["repos"]} |'
                      for pc, l in zip(pieces, langs))
     badges = "\n".join(badge(l) for l in langs[:12])
-    return f"""<img src="{raw('tech-stack.svg')}" alt="Most used languages" width="600"/>
+    return f"""<div align="center">
+
+<img src="{raw('tech-stack.svg')}" alt="Most used languages" width="600"/>
 
 | Piece | Language | Share of my code | Repos |
 |:-----:|:---------|:----------------:|:-----:|
 {rows}
 
 {badges}
+
+</div>
 
 <sub>🤖 Auto-detected from my public repositories · updated {NOW:%Y-%m-%d %H:%M} UTC</sub>"""
 
@@ -450,7 +731,8 @@ def main():
              "stats-monthly.svg": draw_monthly(days),
              "stats-weekday.svg": draw_weekday(days),
              "stats-weekly.svg": draw_weekly(weeks),
-             "tech-stack.svg": draw_techstack(langs)}
+             "tech-stack.svg": draw_techstack(langs),
+             "activity-filters.svg": draw_activity_filters(days, u["contributionsCollection"])}
     for name, svg in files.items():
         with open(os.path.join(assets, name), "w", encoding="utf-8") as f:
             f.write(svg)
@@ -459,6 +741,7 @@ def main():
     with open(path, encoding="utf-8") as f:
         s = f.read()
     s = put_block(s, "BANNER", banner_block(langs))
+    s = put_block(s, "ACTIVITY_DASHBOARD", activity_dashboard_block(u, days, cur, longest))
     s = put_block(s, "TECH_STACK", tech_block(langs))
     s = re.sub(r"(?m)^Arsenal\s*:.*$", "Arsenal   : " + " | ".join(l["name"] for l in langs[:4]), s)
     s = put_block(s, "CHESS_STATS", chess_block(u, total, cur, longest, days, idx, nxt))
