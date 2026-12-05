@@ -47,14 +47,14 @@ Status    : Available for Freelance Projects ✅
 <!--ACTIVITY_DASHBOARD:START-->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/activity-filters.svg?v=1796430695" alt="Activity Filters: Day, Week, Month, Year" width="100%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/activity-filters.svg?v=1796483014" alt="Activity Filters: Day, Week, Month, Year" width="100%"/>
 
 ### 🔢 Activity Summary (Numbers)
 
 | Category | Total | Recent Activity |
 |:---------|:-----:|:----------------|
-| **🔀 Pull Requests** | **45** | **20** in last 30d · **41** this year · 🟢 2 open · 🟣 33 merged · 🔴 10 closed |
-| **🐛 Issues** | **17** | **17** in last 30d · **17** this year · 🟢 2 open · 🔴 15 closed |
+| **🔀 Pull Requests** | **45** | **20** in last 30d · **41** this year · 🟢 1 open · 🟣 34 merged · 🔴 10 closed |
+| **🐛 Issues** | **17** | **17** in last 30d · **17** this year · 🟢 1 open · 🔴 16 closed |
 | **📊 Contributions** | **397** | **1** today · **21** (7d) · **160** (30d) · 🔥 **7d** streak |
 | **💾 Commits** | **332** | **10** in last 7d · **20** in last 30d |
 | **📦 Repositories** | **10** | **1** active (7d) · **2** active (30d) · **7** created this year |
@@ -120,13 +120,13 @@ Status    : Available for Freelance Projects ✅
 ### 🔀 Pull Requests
 | Total PRs | This Year | Recent (30d) | Open | Merged | Closed |
 |:---------:|:---------:|:------------:|:----:|:------:|:------:|
-| **45** | **41** | **20** | **2** | **33** | **10** |
+| **45** | **41** | **20** | **1** | **34** | **10** |
 
 | Status | Repository | Pull Request | Created |
 |:------:|:-----------|:-------------|:-------:|
 | 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [fix(staff): implement automatic & unique domain-qualified…](https://github.com/A-fun-786/doctors-platform/pull/115) | 2026-12-04 |
 | 🟣 `MERGED` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Refine settings UI layout and update documentation](https://github.com/A-fun-786/doctors-platform/pull/114) | 2026-12-04 |
-| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [feat(ui): extract PortalLoginAccessCard and polish Clinic…](https://github.com/A-fun-786/doctors-platform/pull/113) | 2026-12-04 |
+| 🟣 `MERGED` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [feat(ui): extract PortalLoginAccessCard and polish Clinic…](https://github.com/A-fun-786/doctors-platform/pull/113) | 2026-12-04 |
 | 🟣 `MERGED` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [fix(dashboard,auth): separate personal profile identity a…](https://github.com/A-fun-786/doctors-platform/pull/112) | 2026-12-04 |
 | 🔴 `CLOSED` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [fix(exceptions): restrict IntegrityError 409 mapping to u…](https://github.com/A-fun-786/doctors-platform/pull/103) | 2026-12-03 |
 
@@ -135,7 +135,7 @@ Status    : Available for Freelance Projects ✅
 ### 🐛 Issues
 | Total Issues | This Year | Recent (30d) | Open | Closed |
 |:------------:|:---------:|:------------:|:----:|:------:|
-| **17** | **17** | **17** | **2** | **15** |
+| **17** | **17** | **17** | **1** | **16** |
 
 | Status | Repository | Issue | Created |
 |:------:|:-----------|:------|:-------:|
@@ -143,7 +143,7 @@ Status    : Available for Freelance Projects ✅
 | 🔴 `CLOSED` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Simplify Manage Staff Table by Displaying Only Essential …](https://github.com/A-fun-786/doctors-platform/issues/110) | 2026-12-04 |
 | 🔴 `CLOSED` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Redesign Clinic Profile UI and Improve Section Separation…](https://github.com/A-fun-786/doctors-platform/issues/109) | 2026-12-04 |
 | 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Implement Automatic and Unique Staff User ID Generation i…](https://github.com/A-fun-786/doctors-platform/issues/108) | 2026-12-04 |
-| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Redesign the Portal Login Access UI for a cleaner, more m…](https://github.com/A-fun-786/doctors-platform/issues/107) | 2026-12-04 |
+| 🔴 `CLOSED` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Redesign the Portal Login Access UI for a cleaner, more m…](https://github.com/A-fun-786/doctors-platform/issues/107) | 2026-12-04 |
 
 ---
 
@@ -154,12 +154,12 @@ Status    : Available for Freelance Projects ✅
 
 | Repository | Commit Message | SHA | Date |
 |:-----------|:---------------|:---:|:----:|
+| [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/1c448c23eda9ed9be45bd18b7c6d73d07058daf6) | [`1c448c2`](https://github.com/alam292/Alam292/commit/1c448c23eda9ed9be45bd18b7c6d73d07058daf6) | 2026-12-05 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/e3a3862b2e38c4cc9066f43b0efceb7824bf7387) | [`e3a3862`](https://github.com/alam292/Alam292/commit/e3a3862b2e38c4cc9066f43b0efceb7824bf7387) | 2026-12-04 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/6e1b41e74b4de8e67a1c42381140bfe4130bb019) | [`6e1b41e`](https://github.com/alam292/Alam292/commit/6e1b41e74b4de8e67a1c42381140bfe4130bb019) | 2026-12-04 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [Merge remote-tracking branch 'origin/main'](https://github.com/alam292/Alam292/commit/cbea116b0f5b63970ee71da4f2abf647b7da9d63) | [`cbea116`](https://github.com/alam292/Alam292/commit/cbea116b0f5b63970ee71da4f2abf647b7da9d63) | 2026-12-04 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [feat: add activity filters SVG and update profile s…](https://github.com/alam292/Alam292/commit/2fb3a2f656e758a876adce7a2ff9e98ca119c379) | [`2fb3a2f`](https://github.com/alam292/Alam292/commit/2fb3a2f656e758a876adce7a2ff9e98ca119c379) | 2026-12-04 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/7f1163e9d78185425bebbcf894a7e16db9466367) | [`7f1163e`](https://github.com/alam292/Alam292/commit/7f1163e9d78185425bebbcf894a7e16db9466367) | 2026-12-03 |
-| [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/317b5d8ae75b067a023808378f04d2f6e5cc40ed) | [`317b5d8`](https://github.com/alam292/Alam292/commit/317b5d8ae75b067a023808378f04d2f6e5cc40ed) | 2026-12-02 |
 
 ---
 
@@ -170,14 +170,14 @@ Status    : Available for Freelance Projects ✅
 
 | Repository | Language | Stats | Description | Last Pushed |
 |:-----------|:--------:|:-----:|:------------|:-----------:|
-| [`Alam292`](https://github.com/alam292/Alam292) | Python | ⭐ 1 · 🍴 0 | No description | 2026-12-04 |
+| [`Alam292`](https://github.com/alam292/Alam292) | Python | ⭐ 1 · 🍴 0 | No description | 2026-12-05 |
 | [`Protfolio`](https://github.com/alam292/Protfolio) | JavaScript | ⭐ 0 · 🍴 0 | No description | 2026-11-09 |
 | [`ecommerce-sales-performance-customer-behavior-analysis`](https://github.com/alam292/ecommerce-sales-performance-customer-behavior-analysis) | Jupyter Notebook | ⭐ 0 · 🍴 0 | No description | 2026-10-06 |
 | [`MediWeb`](https://github.com/alam292/MediWeb) | TypeScript | ⭐ 0 · 🍴 0 | No description | 2026-09-11 |
 | [`HR-Employee-Attrition-Analysis-`](https://github.com/alam292/HR-Employee-Attrition-Analysis-) | Jupyter Notebook | ⭐ 0 · 🍴 0 | No description | 2026-08-01 |
 | [`Healthcare-Disease-Analytics`](https://github.com/alam292/Healthcare-Disease-Analytics) | Jupyter Notebook | ⭐ 0 · 🍴 0 | No description | 2026-05-29 |
 
-<sub>🤖 Auto-updated via GitHub GraphQL API: 2026-12-05 00:31 UTC</sub>
+<sub>🤖 Auto-updated via GitHub GraphQL API: 2026-12-05 15:03 UTC</sub>
 <!--ACTIVITY_DASHBOARD:END-->
 
 ---
@@ -187,7 +187,7 @@ Status    : Available for Freelance Projects ✅
 <!--CHESS_STATS:START-->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/chess-board.svg?v=1796430695" alt="Contribution chess board" width="476"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/chess-board.svg?v=1796483014" alt="Contribution chess board" width="476"/>
 
 ![Progress](https://img.shields.io/badge/Progress%20to%20Bishop-397%2F500-E63946?style=for-the-badge&labelColor=0D1117)
 
@@ -214,7 +214,7 @@ Status    : Available for Freelance Projects ✅
 
 **🚀 Latest pushes**
 
-- [`Alam292`](https://github.com/alam292/Alam292) · pushed 2026-12-04
+- [`Alam292`](https://github.com/alam292/Alam292) · pushed 2026-12-05
 - [`Protfolio`](https://github.com/alam292/Protfolio) · pushed 2026-11-09
 - [`ecommerce-sales-performance-customer-behavior-analysis`](https://github.com/alam292/ecommerce-sales-performance-customer-behavior-analysis) · pushed 2026-10-06
 - [`MediWeb`](https://github.com/alam292/MediWeb) · pushed 2026-09-11
@@ -225,7 +225,7 @@ Status    : Available for Freelance Projects ✅
 - [`PrivacyPolicy`](https://github.com/alam292/PrivacyPolicy) · pushed 2025-09-25
 - [`Face_Detector_App`](https://github.com/alam292/Face_Detector_App) · pushed 2025-07-07
 
-<sub>🤖 Auto-updated: 2026-12-05 00:31 UTC</sub>
+<sub>🤖 Auto-updated: 2026-12-05 15:03 UTC</sub>
 <!--CHESS_STATS:END-->
 
 ---
@@ -235,14 +235,14 @@ Status    : Available for Freelance Projects ✅
 <!--PACMAN_STATS:START-->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/pacman-contribution.svg?v=1796430695" alt="Pac-Man eating my contribution graph" width="100%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/pacman-contribution.svg?v=1796483014" alt="Pac-Man eating my contribution graph" width="100%"/>
 
 ### 📊 Statistics Graphs
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-monthly.svg?v=1796430695" alt="Monthly contributions (animated)" width="49%"/>
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-weekday.svg?v=1796430695" alt="Contributions by weekday (static)" width="49%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-monthly.svg?v=1796483014" alt="Monthly contributions (animated)" width="49%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-weekday.svg?v=1796483014" alt="Contributions by weekday (static)" width="49%"/>
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-weekly.svg?v=1796430695" alt="Weekly contributions (animated)" width="100%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-weekly.svg?v=1796483014" alt="Weekly contributions (animated)" width="100%"/>
 
 </div>
 <!--PACMAN_STATS:END-->
@@ -264,7 +264,7 @@ Status    : Available for Freelance Projects ✅
 <!--TECH_STACK:START-->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/tech-stack.svg?v=1796430695" alt="Most used languages" width="600"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/tech-stack.svg?v=1796483014" alt="Most used languages" width="600"/>
 
 | Piece | Language | Share of my code | Repos |
 |:-----:|:---------|:----------------:|:-----:|
@@ -288,7 +288,7 @@ Status    : Available for Freelance Projects ✅
 
 </div>
 
-<sub>🤖 Auto-detected from my public repositories · updated 2026-12-05 00:31 UTC</sub>
+<sub>🤖 Auto-detected from my public repositories · updated 2026-12-05 15:03 UTC</sub>
 <!--TECH_STACK:END-->
 
 <details>
