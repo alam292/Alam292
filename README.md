@@ -47,15 +47,15 @@ Status    : Available for Freelance Projects ✅
 <!--ACTIVITY_DASHBOARD:START-->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/activity-filters.svg?v=1798431688" alt="Activity Filters: Day, Week, Month, Year" width="100%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/activity-filters.svg?v=1798471384" alt="Activity Filters: Day, Week, Month, Year" width="100%"/>
 
 ### 🔢 Activity Summary (Numbers)
 
 | Category | Total | Recent Activity |
 |:---------|:-----:|:----------------|
 | **🔀 Pull Requests** | **55** | **20** in last 30d · **51** this year · 🟢 1 open · 🟣 38 merged · 🔴 16 closed |
-| **🐛 Issues** | **38** | **20** in last 30d · **38** this year · 🟢 8 open · 🔴 30 closed |
-| **📊 Contributions** | **428** | **0** today · **10** (7d) · **52** (30d) · 🔥 **0d** streak |
+| **🐛 Issues** | **42** | **20** in last 30d · **42** this year · 🟢 12 open · 🔴 30 closed |
+| **📊 Contributions** | **432** | **4** today · **14** (7d) · **56** (30d) · 🔥 **1d** streak |
 | **💾 Commits** | **332** | **10** in last 7d · **10** in last 30d |
 | **📦 Repositories** | **10** | **1** active (7d) · **1** active (30d) · **7** created this year |
 
@@ -63,23 +63,23 @@ Status    : Available for Freelance Projects ✅
 
 | Timeframe | Contributions | Active Days | Daily Avg | Peak Day |
 |:---------:|:-------------:|:-----------:|:---------:|:--------:|
-| **📅 Day (Today)** | **0** (0 vs yesterday) | 0 / 1 | 0.0 | 2026-12-28 |
-| **📆 Week (7d)** | **10** | 2 / 7 | 1.4 | 7 on 2026-12-23 |
-| **🗓️ Month (30d)** | **52** | 15 / 30 | 1.7 | 13 on 2026-12-04 |
-| **📈 Year (365d)** | **428** | 94 / 366 | 1.2 | 48 on 2026-11-06 |
+| **📅 Day (Today)** | **4** (+4 vs yesterday) | 1 / 1 | 4.0 | 2026-12-28 |
+| **📆 Week (7d)** | **14** | 3 / 7 | 2.0 | 7 on 2026-12-23 |
+| **🗓️ Month (30d)** | **56** | 16 / 30 | 1.9 | 13 on 2026-12-04 |
+| **📈 Year (365d)** | **432** | 95 / 366 | 1.2 | 48 on 2026-11-06 |
 
 </div>
 
 <details>
 <summary><b>📅 Day Filter — Today's Snapshot (2026-12-28)</b></summary>
 
-- **Today's Contributions:** `0` (`0` vs `2026-12-27`: `0`)
-- **Current Streak:** `0` days (Longest: `9` days)
+- **Today's Contributions:** `4` (`+4` vs `2026-12-27`: `0`)
+- **Current Streak:** `1` days (Longest: `9` days)
 
 </details>
 
 <details open>
-<summary><b>📆 Week Filter — Last 7 Days Breakdown (10 contributions)</b></summary>
+<summary><b>📆 Week Filter — Last 7 Days Breakdown (14 contributions)</b></summary>
 
 | Date | Contributions | Activity |
 |:-----|:-------------:|:---------|
@@ -89,12 +89,12 @@ Status    : Available for Freelance Projects ✅
 | 2026-12-25 (Fri) | **0** | ▫️ |
 | 2026-12-26 (Sat) | **0** | ▫️ |
 | 2026-12-27 (Sun) | **0** | ▫️ |
-| 2026-12-28 (Mon) | **0** | ▫️ |
+| 2026-12-28 (Mon) | **4** | 🟥🟥🟥🟥 |
 
 </details>
 
 <details>
-<summary><b>🗓️ Month Filter — Last 30 Days Breakdown (52 contributions)</b></summary>
+<summary><b>🗓️ Month Filter — Last 30 Days Breakdown (56 contributions)</b></summary>
 
 | Week Range | Contributions | Active Days |
 |:-----------|:-------------:|:-----------:|
@@ -102,16 +102,16 @@ Status    : Available for Freelance Projects ✅
 | 2026-12-06 → 2026-12-12 | **4** | 3/7 |
 | 2026-12-13 → 2026-12-19 | **17** | 3/7 |
 | 2026-12-20 → 2026-12-26 | **10** | 2/7 |
-| 2026-12-27 → 2026-12-28 | **0** | 0/2 |
+| 2026-12-27 → 2026-12-28 | **4** | 1/2 |
 
 </details>
 
 <details>
-<summary><b>📈 Year Filter — Annual Summary (428 contributions)</b></summary>
+<summary><b>📈 Year Filter — Annual Summary (432 contributions)</b></summary>
 
 | Total Contributions | Commits | Pull Requests | Issues | Repos Created | Longest Streak |
 |:-------------------:|:-------:|:-------------:|:------:|:-------------:|:--------------:|
-| **428** | **332** | **51** | **38** | **7** | **9 days** |
+| **432** | **332** | **51** | **42** | **7** | **9 days** |
 
 </details>
 
@@ -135,15 +135,15 @@ Status    : Available for Freelance Projects ✅
 ### 🐛 Issues
 | Total Issues | This Year | Recent (30d) | Open | Closed |
 |:------------:|:---------:|:------------:|:----:|:------:|
-| **38** | **38** | **20** | **8** | **30** |
+| **42** | **42** | **20** | **12** | **30** |
 
 | Status | Repository | Issue | Created |
 |:------:|:-----------|:------|:-------:|
+| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Remove the Item Selection Popup from the Stock Intake Ite…](https://github.com/A-fun-786/doctors-platform/issues/180) | 2026-12-28 |
+| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Display Only Icons in the Inventory Menu on Mobile Screens](https://github.com/A-fun-786/doctors-platform/issues/179) | 2026-12-28 |
+| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Remove Doctor Leave](https://github.com/A-fun-786/doctors-platform/issues/178) | 2026-12-28 |
+| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Redesign Portal Login Access in the Add Staff Member Scre…](https://github.com/A-fun-786/doctors-platform/issues/177) | 2026-12-28 |
 | 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Fix Mobile Layout and Ensure Clear, Responsive Content Al…](https://github.com/A-fun-786/doctors-platform/issues/175) | 2026-12-24 |
-| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Fix Mobile Screen Alignment and Optimize Filter Layout](https://github.com/A-fun-786/doctors-platform/issues/174) | 2026-12-24 |
-| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Redesign Reset Password UI Across All Screens](https://github.com/A-fun-786/doctors-platform/issues/173) | 2026-12-24 |
-| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Replace Copy Button Text with Icon-Only Reusable Component](https://github.com/A-fun-786/doctors-platform/issues/172) | 2026-12-23 |
-| 🟢 `OPEN` | [`A-fun-786/doctors-platform`](https://github.com/A-fun-786/doctors-platform) | [Redesign Clinic Setup UI](https://github.com/A-fun-786/doctors-platform/issues/171) | 2026-12-23 |
 
 ---
 
@@ -154,12 +154,12 @@ Status    : Available for Freelance Projects ✅
 
 | Repository | Commit Message | SHA | Date |
 |:-----------|:---------------|:---:|:----:|
+| [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/d0f741c51f14299102089b9be8710429651f4c84) | [`d0f741c`](https://github.com/alam292/Alam292/commit/d0f741c51f14299102089b9be8710429651f4c84) | 2026-12-28 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/335bd7e274d752319f4b500544ae6faf5db693e8) | [`335bd7e`](https://github.com/alam292/Alam292/commit/335bd7e274d752319f4b500544ae6faf5db693e8) | 2026-12-27 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/feb3d15dde9d4f2555a76d41dcc02b1280da8d50) | [`feb3d15`](https://github.com/alam292/Alam292/commit/feb3d15dde9d4f2555a76d41dcc02b1280da8d50) | 2026-12-27 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/36afef3d766011baa2d1a0f0d73afc040b0c39e6) | [`36afef3`](https://github.com/alam292/Alam292/commit/36afef3d766011baa2d1a0f0d73afc040b0c39e6) | 2026-12-27 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/7d2ab3862aff65a9405a0cbafb41e4b3c1f79632) | [`7d2ab38`](https://github.com/alam292/Alam292/commit/7d2ab3862aff65a9405a0cbafb41e4b3c1f79632) | 2026-12-26 |
 | [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/32336a66a724434aab6a5988dda1910da72ec14b) | [`32336a6`](https://github.com/alam292/Alam292/commit/32336a66a724434aab6a5988dda1910da72ec14b) | 2026-12-26 |
-| [`Alam292`](https://github.com/alam292/Alam292) | [🤖 Auto-update profile: chess, Pac-Man & stats graphs](https://github.com/alam292/Alam292/commit/d41c09828c54ac97b0d6ef2552a0f837d759ff2c) | [`d41c098`](https://github.com/alam292/Alam292/commit/d41c09828c54ac97b0d6ef2552a0f837d759ff2c) | 2026-12-26 |
 
 ---
 
@@ -170,14 +170,14 @@ Status    : Available for Freelance Projects ✅
 
 | Repository | Language | Stats | Description | Last Pushed |
 |:-----------|:--------:|:-----:|:------------|:-----------:|
-| [`Alam292`](https://github.com/alam292/Alam292) | Python | ⭐ 1 · 🍴 0 | No description | 2026-12-27 |
+| [`Alam292`](https://github.com/alam292/Alam292) | Python | ⭐ 1 · 🍴 0 | No description | 2026-12-28 |
 | [`Protfolio`](https://github.com/alam292/Protfolio) | JavaScript | ⭐ 0 · 🍴 0 | No description | 2026-11-09 |
 | [`ecommerce-sales-performance-customer-behavior-analysis`](https://github.com/alam292/ecommerce-sales-performance-customer-behavior-analysis) | Jupyter Notebook | ⭐ 0 · 🍴 0 | No description | 2026-10-06 |
 | [`MediWeb`](https://github.com/alam292/MediWeb) | TypeScript | ⭐ 0 · 🍴 0 | No description | 2026-09-11 |
 | [`HR-Employee-Attrition-Analysis-`](https://github.com/alam292/HR-Employee-Attrition-Analysis-) | Jupyter Notebook | ⭐ 0 · 🍴 0 | No description | 2026-08-01 |
 | [`Healthcare-Disease-Analytics`](https://github.com/alam292/Healthcare-Disease-Analytics) | Jupyter Notebook | ⭐ 0 · 🍴 0 | No description | 2026-05-29 |
 
-<sub>🤖 Auto-updated via GitHub GraphQL API: 2026-12-28 04:21 UTC</sub>
+<sub>🤖 Auto-updated via GitHub GraphQL API: 2026-12-28 15:23 UTC</sub>
 <!--ACTIVITY_DASHBOARD:END-->
 
 ---
@@ -187,11 +187,11 @@ Status    : Available for Freelance Projects ✅
 <!--CHESS_STATS:START-->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/chess-board.svg?v=1798431688" alt="Contribution chess board" width="476"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/chess-board.svg?v=1798471384" alt="Contribution chess board" width="476"/>
 
-![Progress](https://img.shields.io/badge/Progress%20to%20Bishop-428%2F500-E63946?style=for-the-badge&labelColor=0D1117)
+![Progress](https://img.shields.io/badge/Progress%20to%20Bishop-432%2F500-E63946?style=for-the-badge&labelColor=0D1117)
 
-**72** more contributions to reach **Bishop ♝**
+**68** more contributions to reach **Bishop ♝**
 
 | Piece | Rank | Contributions | Status |
 |:-----:|:-----|:-------------:|:------:|
@@ -204,17 +204,17 @@ Status    : Available for Freelance Projects ✅
 
 | 🔥 Current streak | 🏆 Longest streak | 📅 Active days | ⭐ Best day |
 |:-:|:-:|:-:|:-:|
-| **0** days | **9** days | **94** / 366 | **48** on 2026-11-06 |
+| **1** days | **9** days | **95** / 366 | **48** on 2026-11-06 |
 
 | 📊 Contributions | 💾 Commits | 🔀 Pull requests | 🐛 Issues | 📦 Repos created |
 |:-:|:-:|:-:|:-:|:-:|
-| **428** | **332** | **51** | **38** | **7** |
+| **432** | **332** | **51** | **42** | **7** |
 
 </div>
 
 **🚀 Latest pushes**
 
-- [`Alam292`](https://github.com/alam292/Alam292) · pushed 2026-12-27
+- [`Alam292`](https://github.com/alam292/Alam292) · pushed 2026-12-28
 - [`Protfolio`](https://github.com/alam292/Protfolio) · pushed 2026-11-09
 - [`ecommerce-sales-performance-customer-behavior-analysis`](https://github.com/alam292/ecommerce-sales-performance-customer-behavior-analysis) · pushed 2026-10-06
 - [`MediWeb`](https://github.com/alam292/MediWeb) · pushed 2026-09-11
@@ -225,7 +225,7 @@ Status    : Available for Freelance Projects ✅
 - [`PrivacyPolicy`](https://github.com/alam292/PrivacyPolicy) · pushed 2025-09-25
 - [`Face_Detector_App`](https://github.com/alam292/Face_Detector_App) · pushed 2025-07-07
 
-<sub>🤖 Auto-updated: 2026-12-28 04:21 UTC</sub>
+<sub>🤖 Auto-updated: 2026-12-28 15:23 UTC</sub>
 <!--CHESS_STATS:END-->
 
 ---
@@ -235,14 +235,14 @@ Status    : Available for Freelance Projects ✅
 <!--PACMAN_STATS:START-->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/pacman-contribution.svg?v=1798431688" alt="Pac-Man eating my contribution graph" width="100%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/pacman-contribution.svg?v=1798471384" alt="Pac-Man eating my contribution graph" width="100%"/>
 
 ### 📊 Statistics Graphs
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-monthly.svg?v=1798431688" alt="Monthly contributions (animated)" width="49%"/>
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-weekday.svg?v=1798431688" alt="Contributions by weekday (static)" width="49%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-monthly.svg?v=1798471384" alt="Monthly contributions (animated)" width="49%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-weekday.svg?v=1798471384" alt="Contributions by weekday (static)" width="49%"/>
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-weekly.svg?v=1798431688" alt="Weekly contributions (animated)" width="100%"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/stats-weekly.svg?v=1798471384" alt="Weekly contributions (animated)" width="100%"/>
 
 </div>
 <!--PACMAN_STATS:END-->
@@ -264,7 +264,7 @@ Status    : Available for Freelance Projects ✅
 <!--TECH_STACK:START-->
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/tech-stack.svg?v=1798431688" alt="Most used languages" width="600"/>
+<img src="https://raw.githubusercontent.com/alam292/alam292/main/assets/tech-stack.svg?v=1798471384" alt="Most used languages" width="600"/>
 
 | Piece | Language | Share of my code | Repos |
 |:-----:|:---------|:----------------:|:-----:|
@@ -288,7 +288,7 @@ Status    : Available for Freelance Projects ✅
 
 </div>
 
-<sub>🤖 Auto-detected from my public repositories · updated 2026-12-28 04:21 UTC</sub>
+<sub>🤖 Auto-detected from my public repositories · updated 2026-12-28 15:23 UTC</sub>
 <!--TECH_STACK:END-->
 
 <details>
